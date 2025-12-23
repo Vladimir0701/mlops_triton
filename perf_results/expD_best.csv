@@ -1,0 +1,13 @@
+experiment,model,batch,Concurrency,Inferences/Second,p50 latency,p90 latency,p95 latency,p99 latency,file
+expD,yolo_det,1,4,3.97169,1004622,1334669,1353077,1380551,expD_yolo_det_b1_c1-8.csv
+expD,yolo_det,4,2,3.9438,2039486,2055387,2059712,2069086,expD_yolo_det_b4_c1-8.csv
+expD,yolo_det,8,3,3.99929,4828811,7409947,7412622,7440543,expD_yolo_det_b8_c1-8.csv
+expD,yolo_det,16,4,4.00046,16828335,16890573,16900175,16909071,expD_yolo_det_b16_c1-8.csv
+expD,yolo_ensemble,1,4,1.99854,1987503,1995492,1996210,1998861,expD_yolo_ensemble_b1_c1-8.csv
+expD,yolo_ensemble,4,3,1.99834,5990803,6228583,6233125,6233125,expD_yolo_ensemble_b4_c1-8.csv
+expD,yolo_ensemble,8,8,2.0368,32431611,32512008,32538208,32550775,expD_yolo_ensemble_b8_c1-8.csv
+expD,yolo_ensemble,16,6,2.66562,40818203,40939281,40939281,40939281,expD_yolo_ensemble_b16_c1-8.csv
+expD,yolo_seg,1,3,309.093,6727,9810,10899,13765,expD_yolo_seg_b1_c1-8.csv
+expD,yolo_seg,4,8,545.89,57426,70425,76539,86210,expD_yolo_seg_b4_c1-8.csv
+expD,yolo_seg,8,7,562.575,98927,129362,138899,161162,expD_yolo_seg_b8_c1-8.csv
+expD,yolo_seg,16,7,559.443,194716,279502,313050,373223,expD_yolo_seg_b16_c1-8.csv

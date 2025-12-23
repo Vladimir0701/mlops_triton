@@ -17,8 +17,6 @@ venv/
 # Logs / outputs
 *.log
 logs/
-perf_results/
-perf_results/*.csv
 
 # Docker
 *.pid
