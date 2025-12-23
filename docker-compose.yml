@@ -1,0 +1,45 @@
+services:
+  triton:
+    image: nvcr.io/nvidia/tritonserver:24.09-py3
+    shm_size: "2g"
+    command:
+      - tritonserver
+      - --model-repository=/models
+      - --model-control-mode=explicit
+      - --load-model=yolo_det
+      - --load-model=yolo_seg
+      - --load-model=yolo_ensemble
+      - --strict-model-config=false
+    volumes:
+      - ./triton_model_repo:/models
+    ports:
+      - "8000:8000"
+      - "8001:8001"
+      - "8002:8002"
+    healthcheck:
+      test: ["CMD-SHELL", "curl -sf http://localhost:8000/v2/health/ready > /dev/null || exit 1"]
+      interval: 5s
+      timeout: 2s
+      retries: 20
+      start_period: 10s
+    networks:
+      - triton-network
+
+  api:
+    build:
+      context: ./api
+      dockerfile: Dockerfile
+    environment:
+      - TRITON_URL=triton:8000
+      - DEFAULT_MODEL=yolo_ensemble
+    depends_on:
+      triton:
+        condition: service_healthy
+    ports:
+      - "8080:8080"
+    networks:
+      - triton-network
+
+networks:
+  triton-network:
+    driver: bridge

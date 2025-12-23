@@ -1,0 +1,30 @@
+name: "yolo_det"
+platform: "onnxruntime_onnx"
+max_batch_size: 16
+
+input [
+  {
+    name: "images"
+    data_type: TYPE_FP32
+    format: FORMAT_NCHW
+    dims: [3, -1, -1]
+  }
+]
+
+output [
+  {
+    name: "output0"
+    data_type: TYPE_FP32
+    dims: [84, -1]
+  }
+]
+
+instance_group {
+  kind: KIND_CPU
+  count: 1
+}
+
+dynamic_batching {
+  preferred_batch_size: [ 2, 4, 8, 16 ]
+  max_queue_delay_microseconds: 5000
+}

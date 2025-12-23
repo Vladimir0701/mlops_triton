@@ -1,0 +1,62 @@
+name: "yolo_ensemble"
+platform: "ensemble"
+max_batch_size: 16
+
+input [
+  {
+    name: "images"
+    data_type: TYPE_FP32
+    dims: [ 3, 640, 640 ]
+  }
+]
+
+output [
+  {
+    name: "det_output0"
+    data_type: TYPE_FP32
+    dims: [ 84, -1 ]
+  },
+  {
+    name: "seg_mask"
+    data_type: TYPE_UINT8
+    dims: [ 1, 640, 640 ]
+  },
+  {
+    name: "seg_area"
+    data_type: TYPE_INT32
+    dims: [ 1 ]
+  }
+]
+
+ensemble_scheduling {
+  step [
+    {
+      model_name: "yolo_det"
+      model_version: -1
+      input_map {
+        key: "images"
+        value: "images"
+      }
+      output_map {
+        key: "output0"
+        value: "det_output0"
+      }
+    },
+    {
+      model_name: "yolo_seg"
+      model_version: -1
+      input_map {
+        key: "images"
+        value: "images"
+      }
+      output_map {
+        key: "mask"
+        value: "seg_mask"
+      }
+      output_map {
+        key: "area"
+        value: "seg_area"
+      }
+    }
+  ]
+}

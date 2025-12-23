@@ -1,0 +1,30 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+*.egg-info/
+.venv/
+venv/
+.env
+
+# OS
+.DS_Store
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Logs / outputs
+*.log
+logs/
+perf_results/
+perf_results/*.csv
+
+# Docker
+*.pid
+
+# Large / model artifacts (часто нельзя/не нужно пушить)
+triton_model_repo/**/model.onnx
+
+# If you store local secrets
+secrets/
